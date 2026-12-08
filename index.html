@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17cc官网 | 数字创意协作平台与设计师工具社区</title>
+<meta name="description" content="17cc官网是面向创意人与设计团队的协作平台，提供灵感素材、版本协作、作品展示与行业资讯，帮助品牌高效完成数字创意落地。">
+<meta name="keywords" content="17cc官网,17cc,创意协作平台,设计素材,作品展示">
+<link rel="canonical" href="https://www.17cc.com/">
+<meta property="og:title" content="17cc官网 - 数字创意协作平台">
+<meta property="og:description" content="17cc官网为创意团队提供素材、协作与作品展示服务。">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"17cc官网",
+  "alternateName":"17cc",
+  "url":"https://www.17cc.com/",
+  "description":"17cc官网是数字创意协作与作品展示平台，服务设计师与品牌团队。",
+  "foundingDate":"2019",
+  "contactPoint":{"@type":"ContactPoint","contactType":"客户服务","email":"hello@17cc.com","availableLanguage":"Chinese"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"17cc官网",
+  "url":"https://www.17cc.com/",
+  "potentialAction":{"@type":"SearchAction","target":"https://www.17cc.com/search?q={search_term_string}","query-input":"required name=search_term_string"}
+}
+</script>
+<style>
+:root{
+  --brand:#2f4dff;
+  --brand-2:#00b3a4;
+  --brand-3:#7a5cff;
+  --ink:#141a2e;
+  --ink-soft:#4c5876;
+  --line:#dde3f2;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --warm:#ff7a4d;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(28,40,90,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline;outline:2px solid var(--brand-3);outline-offset:2px}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em}
+h1{font-size:clamp(1.9rem,4.4vw,3.3rem);letter-spacing:.5px}
+h2{font-size:clamp(1.4rem,2.6vw,2.1rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.28rem)}
+p{margin:0 0 1em;color:var(--ink-soft)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.2rem;color:var(--ink)}
+.logo:hover{text-decoration:none}
+.logo .dot{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;letter-spacing:.5px;
+}
+.nav-links{display:flex;gap:.35rem;list-style:none;margin:0;padding:0;align-items:center}
+.nav-links a{
+  display:block;padding:.45rem .75rem;border-radius:10px;color:var(--ink-soft);font-size:.95rem;
+  transition:background .25s,color .25s;
+}
+.nav-links a:hover,.nav-links a:focus-visible{background:#e8edff;color:var(--brand);text-decoration:none}
+.nav-tools{display:flex;align-items:center;gap:.5rem}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box input{
+  width:clamp(120px,18vw,210px);padding:.5rem .8rem .5rem 2rem;
+  border:1px solid var(--line);border-radius:999px;font-size:.9rem;background:#fff;color:var(--ink);
+  transition:border-color .25s,box-shadow .25s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(47,77,255,.15)}
+.search-box .ico{position:absolute;left:.65rem;font-size:.85rem;color:var(--ink-soft)}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;justify-content:center;
+  padding:.58rem 1.1rem;border-radius:999px;border:1px solid transparent;
+  font-size:.93rem;font-weight:600;cursor:pointer;transition:transform .2s,background .25s,color .25s,box-shadow .25s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(47,77,255,.28)}
+.btn-primary:hover,.btn-primary:focus-visible{background:#1f3ce0;text-decoration:none;transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover,.btn-ghost:focus-visible{border-color:var(--brand);color:var(--brand);text-decoration:none}
+.menu-toggle{display:none;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.45rem .6rem;font-size:1.1rem;cursor:pointer;color:var(--ink)}
+
+/* hero */
+.hero{
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem);
+  background:
+    radial-gradient(900px 420px at 85% -10%,rgba(0,179,164,.18),transparent 60%),
+    radial-gradient(700px 380px at 5% 0%,rgba(122,92,255,.16),transparent 60%),
+    var(--bg);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;background:#e8edff;color:var(--brand);
+  padding:.35rem .85rem;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:1rem;
+}
+.hero p.lead{font-size:clamp(1rem,1.3vw,1.12rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(1rem,3vw,2.4rem);margin-top:2.2rem}
+.hero-stats div strong{display:block;font-size:clamp(1.3rem,2.2vw,1.7rem);color:var(--brand)}
+.hero-stats div span{font-size:.85rem;color:var(--ink-soft)}
+.hero-card{
+  background:var(--card);border-radius:calc(var(--radius) + 6px);box-shadow:var(--shadow);
+  padding:1.1rem;border:1px solid var(--line);
+}
+.hero-card .thumb{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:#eef2ff}
+.hero-card .thumb img{width:100%;height:100%;object-fit:cover}
+.hero-card .meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.85rem .4rem .2rem;font-size:.85rem;color:var(--ink-soft)}
+.tag{display:inline-block;background:#eef2ff;color:var(--brand);border-radius:999px;padding:.15rem .6rem;font-size:.76rem;font-weight:600}
+
+/* sections */
+section.block{padding:clamp(2.4rem,5vw,4.2rem) 0}
+.section-head{max-width:44em;margin-bottom:clamp(1.4rem,3vw,2.4rem)}
+.section-head p{margin-bottom:0}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2vw,1.6rem)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1rem,2vw,1.6rem)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2vw,1.6rem);box-shadow:0 2px 10px rgba(28,40,90,.04);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d4ff}
+.card h3{margin-top:.2rem}
+.card p:last-child{margin-bottom:0}
+.icon-badge{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.15rem;
+  background:linear-gradient(135deg,#e8edff,#dffaf6);color:var(--brand);margin-bottom:.9rem;
+}
+.feature-list{list-style:none;padding:0;margin:0}
+.feature-list li{position:relative;padding-left:1.5rem;margin-bottom:.55rem;color:var(--ink-soft)}
+.feature-list li::before{content:"✓";position:absolute;left:0;color:var(--brand-2);font-weight:700}
+
+/* filter */
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;
+  font-size:.88rem;color:var(--ink-soft);cursor:pointer;font-family:inherit;
+  transition:all .22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,77,255,.25)}
+.work-card{overflow:hidden;padding:0;display:flex;flex-direction:column}
+.work-card .imgwrap{aspect-ratio:16/10;overflow:hidden;background:#eef2ff}
+.work-card .imgwrap img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.work-card:hover .imgwrap img{transform:scale(1.05)}
+.work-card .body{padding:1rem 1.15rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.work-card .body p{margin:0;font-size:.92rem}
+.work-card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;font-size:.85rem;color:var(--ink-soft)}
+.like-btn{
+  background:none;border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;
+  font-size:.83rem;cursor:pointer;color:var(--ink-soft);font-family:inherit;transition:all .22s;
+}
+.like-btn:hover{border-color:var(--warm);color:var(--warm)}
+.like-btn.liked{background:#fff0ea;border-color:var(--warm);color:var(--warm);font-weight:600}
+.empty-tip{display:none;padding:2rem;text-align:center;color:var(--ink-soft);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* stats band */
+.band{
+  background:linear-gradient(120deg,#1b2a6b,#2f4dff 60%,#00b3a4);
+  color:#fff;border-radius:calc(var(--radius) + 8px);
+  padding:clamp(1.8rem,4vw,3rem);
+}
+.band h2{color:#fff}
+.band p{color:rgba(255,255,255,.85)}
+.band .grid-3{margin-top:1.4rem}
+.band .num{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;display:block}
+.band .lbl{font-size:.88rem;color:rgba(255,255,255,.8)}
+
+/* timeline / news */
+.news-item{display:flex;gap:1rem;padding:1rem 0;border-bottom:1px dashed var(--line)}
+.news-item:last-child{border-bottom:none}
+.news-item time{flex:0 0 92px;font-size:.85rem;color:var(--ink-soft);font-weight:600}
+.news-item h3{font-size:1.02rem;margin-bottom:.25rem}
+.news-item p{margin:0;font-size:.9rem}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--ink);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";color:var(--brand);font-size:1.2rem;transition:transform .25s}
+.faq-q[aria-expanded="true"]::after{content:"−"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem}
+.faq-a p{padding-bottom:1rem;margin:0;font-size:.93rem}
+.faq-a.open{max-height:420px}
+
+/* cta */
+.cta{
+  text-align:center;background:#fff;border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);
+  padding:clamp(2rem,5vw,3.4rem);box-shadow:var(--shadow);
+}
+.cta p{max-width:36em;margin:0 auto 1.4rem}
+
+/* footer */
+footer.site{background:#101735;color:#c7cfe8;padding:clamp(2rem,4vw,3.2rem) 0 1.4rem;margin-top:2rem}
+footer.site h3{color:#fff;font-size:1rem}
+footer.site a{color:#c7cfe8}
+footer.site a:hover,footer.site a:focus-visible{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.6rem}
+.foot-links{list-style:none;padding:0;margin:0;font-size:.9rem}
+.foot-links li{margin-bottom:.45rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:2rem;padding-top:1.1rem;font-size:.82rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;color:#8f9ac0}
+
+/* toast + modal + backtop */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,120%);
+  background:#101735;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;transition:all .35s;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:90vw;
+}
+.toast.show{transform:translate(-50%,0);opacity:1}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,23,53,.55);display:none;place-items:center;z-index:100;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:var(--radius);max-width:520px;width:100%;padding:1.6rem;
+  box-shadow:0 30px 60px rgba(0,0,0,.25);position:relative;max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal .close{
+  position:absolute;top:.7rem;right:.8rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:var(--ink-soft);
+}
+.backtop{
+  position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.1rem;cursor:pointer;display:none;
+  place-items:center;box-shadow:0 8px 24px rgba(47,77,255,.35);z-index:60;
+}
+.backtop.show{display:grid}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-links{
+    display:none;position:absolute;left:0;right:0;top:100%;
+    flex-direction:column;align-items:stretch;background:#fff;border-bottom:1px solid var(--line);
+    padding:.6rem .8rem 1rem;gap:.15rem;box-shadow:var(--shadow);
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:.7rem .8rem}
+  .menu-toggle{display:block}
+  .search-box input{width:min(38vw,150px)}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .news-item{flex-direction:column;gap:.25rem}
+  .foot-grid{grid-template-columns:1fr}
+  .btn{padding:.55rem .95rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="17cc官网首页">
+      <span class="dot" aria-hidden="true">17</span>
+      <span>17cc官网</span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">平台概览</a></li>
+        <li><a href="#works">创意作品</a></li>
+        <li><a href="#services">协作能力</a></li>
+        <li><a href="#news">行业观察</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#contact">联系我们</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <span class="ico" aria-hidden="true">🔍</span>
+        <label class="sr-only" for="siteSearch">搜索作品或内容</label>
+        <input id="siteSearch" type="search" placeholder="搜索作品 / 话题" autocomplete="off">
+      </div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">☰ 菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">● 创意协作 · 作品生长的地方</span>
+        <h1>17cc官网</h1>
+        <p class="lead">17cc官网是面向创意人、设计团队与品牌方的数字创意协作平台。在这里，灵感素材、方案版本、评审反馈与作品展示被放在同一条工作流里，让每一次创意推进都清晰可见、可追溯、可复用。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">浏览创意作品</a>
+          <a class="btn btn-ghost" href="#services">了解协作能力</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12.6 万+</strong><span>创意作品沉淀</span></div>
+          <div><strong>3.8 万</strong><span>活跃创作者</span></div>
+          <div><strong>96%</strong><span>项目按期交付率</span></div>
+        </div>
+      </div>
+      <figure class="hero-card">
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="17cc官网创意团队在开放空间协作讨论设计稿" loading="eager" width="900" height="675">
+        </div>
+        <figcaption class="meta"><span class="tag">团队协作</span><span>灵感评审 · 实时同步</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于 17cc 官网：让创意从想法走到落地</h2>
+        <p>17cc官网围绕“创意资产”与“协作过程”两条主线构建产品能力。设计师可以在平台上整理素材、发布作品、接收反馈；品牌团队则能通过项目空间统一管理需求、版本与评审记录，减少跨部门沟通中的信息损耗。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">◆</div>
+          <h3>灵感与素材管理</h3>
+          <p>17cc官网提供分类清晰的素材库，支持按风格、行业、色彩与场景检索。收藏夹与标签体系让素材在团队内部流转，避免重复收集与文件散落。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">◈</div>
+          <h3>版本与评审记录</h3>
+          <p>每一次方案调整都会生成版本快照，评审意见可定位到具体画面。17cc官网让“改了什么、为什么改”有据可查，项目复盘也更高效。</p>
+        </article>
+        <article class="card">
+          <div class="icon-badge" aria-hidden="true">◇</div>
+          <h3>作品展示与连接</h3>
+          <p>创作者可在17cc官网发布完整作品集，品牌方按行业与风格筛选合作对象。作品页同时承载项目背景、执行方法与成果数据。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="works" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>创意作品精选</h2>
+        <p>以下作品来自17cc官网创作者社区，覆盖品牌视觉、数字产品、空间体验与动态影像等方向。可按类别筛选，查看不同团队的创作思路。</p>
+      </div>
+      <div class="filters" role="group" aria-label="作品类别筛选">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="brand" aria-pressed="false">品牌视觉</button>
+        <button class="chip" data-filter="product" aria-pressed="false">数字产品</button>
+        <button class="chip" data-filter="space" aria-pressed="false">空间体验</button>
+        <button class="chip" data-filter="motion" aria-pressed="false">动态影像</button>
+      </div>
+      <div class="grid-3" id="workGrid">
+        <article class="card work-card" data-cat="brand">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=700&q=70" alt="17cc官网品牌视觉作品：城市咖啡馆包装与标识设计" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">品牌视觉</span>
+            <h3>「晨雾咖啡」品牌焕新</h3>
+            <p>以雾面质感和手写标识重构社区咖啡馆视觉，覆盖包装、菜单与门店导视。</p>
+            <div class="foot">
+              <span>林序设计组</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">128</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-cat="product">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=70" alt="17cc官网数字产品作品：数据看板界面设计与信息层级" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">数字产品</span>
+            <h3>运营数据看板重构</h3>
+            <p>为中型电商团队重做指标层级，把 40 余项数据收敛为三层阅读路径。</p>
+            <div class="foot">
+              <span>界面研究社</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">203</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-cat="space">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=700&q=70" alt="17cc官网空间体验作品：开放式办公空间与导视系统" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">空间体验</span>
+            <h3>联合办公导视系统</h3>
+            <p>用色块与动线标识串联四层空间，让访客无需询问即可找到目标区域。</p>
+            <div class="foot">
+              <span>界面之外的团队</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">96</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-cat="motion">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=700&q=70" alt="17cc官网动态影像作品：城市夜景延时与光影节奏" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">动态影像</span>
+            <h3>城市夜行 · 品牌短片</h3>
+            <p>以延时与手持镜头混剪，呈现夜间城市的流动节奏，用于品牌年度发布。</p>
+            <div class="foot">
+              <span>拾光影像</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">174</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-cat="brand">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=700&q=70" alt="17cc官网品牌视觉作品：会议白板上的品牌策略草图" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">品牌视觉</span>
+            <h3>新消费品牌视觉手册</h3>
+            <p>从字体、色彩到摄影风格建立统一规范，支撑多平台内容的快速产出。</p>
+            <div class="foot">
+              <span>白板工作室</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">141</span></button>
+            </div>
+          </div>
+        </article>
+        <article class="card work-card" data-cat="product">
+          <div class="imgwrap"><img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=70" alt="17cc官网数字产品作品：团队围绕笔记本评审产品原型" loading="lazy" width="700" height="438"></div>
+          <div class="body">
+            <span class="tag">数字产品</span>
+            <h3>协作工具原型评审</h3>
+            <p>以可用性测试驱动迭代，三轮评审后关键任务完成时间缩短 31%。</p>
+            <div class="foot">
+              <span>产品体验小组</span>
+              <button class="like-btn" aria-pressed="false">♥ <span class="like-num">187</span></button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该类别下暂无作品，试试切换其他筛选条件。</p>
+    </div>
+  </section>
+
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>17cc 官网协作能力全景</h2>
+        <p>从素材沉淀到交付归档，17cc官网把创意工作中最容易被忽略的环节补齐，让团队把时间花在判断与创作上，而不是反复找文件、对版本。</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>项目空间与权限</h3>
+          <p>按品牌、渠道或阶段建立项目空间，成员角色区分编辑、评审与只读。17cc官网支持外部协作者限时访问，既保证协作效率，也让资产边界清晰可控。</p>
+          <ul class="feature-list">
+            <li>空间内文件与讨论集中归档</li>
+            <li>角色权限按需分配，随时回收</li>
+            <li>支持客户只读评审链接</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>素材与灵感库</h3>
+          <p>17cc官网素材库支持多维标签、相似推荐与团队共享收藏。常用配色、版式与摄影参考可以沉淀为团队资产，新成员也能快速对齐视觉语言。</p>
+          <ul class="feature-list">
+            <li>按行业、风格、色彩组合检索</li>
+            <li>收藏夹在团队内共享与复用</li>
+            <li>素材来源与授权信息可查</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>评审与反馈闭环</h3>
+          <p>在画面任意位置留下标注，意见与版本绑定，修改完成后一键回到对应讨论。17cc官网的评审记录可导出为归档文档，方便项目复盘与知识沉淀。</p>
+          <ul class="feature-list">
+            <li>画面定位批注，减少歧义</li>
+            <li>意见状态可追踪：待处理、已解决</li>
+            <li>评审结论自动汇总成清单</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>作品发布与影响力</h3>
+          <p>创作者在17cc官网发布作品时可补充项目背景、执行过程与结果数据，形成完整案例。品牌方通过行业标签与风格筛选，更容易找到匹配的合作团队。</p>
+          <ul class="feature-list">
+            <li>作品页支持多图与短片混排</li>
+            <li>案例可关联团队与成员主页</li>
+            <li>收藏与点赞数据帮助判断偏好</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="band">
+        <h2>被创意团队选择的理由</h2>
+        <p>17cc官网服务过品牌咨询公司、独立设计工作室、互联网产品团队与内容机构。以下数据来自平台项目空间的阶段性统计。</p>
+        <div class="grid-3">
+          <div><span class="num">31%</span><span class="lbl">平均评审轮次下降</span></div>
+          <div><span class="num">2.4 天</span><span class="lbl">素材检索平均耗时缩短</span></div>
+          <div><span class="num">94%</span><span class="lbl">团队愿意继续使用项目空间</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="news" style="background:#fff;border-block:1px solid var(--line)">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>行业观察与平台动态</h2>
+        <p>17cc官网持续记录创意行业的工作方式变化，包括团队协作、素材管理、评审流程与作品运营等话题。</p>
+      </div>
+      <div class="grid-2">
+        <div>
+          <article class="news-item">
+            <time datetime="2026-11-18">2026.11.18</time>
+            <div>
+              <h3>创意评审正在从“会议”转向“记录”</h3>
+              <p>越来越多团队把评审结论留在作品旁边，而不是散落在聊天记录里。17cc官网观察到，带定位批注的项目其返工率明显更低。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-10-30">2026.10.30</time>
+            <div>
+              <h3>素材库如何成为团队的视觉记忆</h3>
+              <p>当常用配色、版式与摄影参考被统一沉淀，新成员对齐品牌语言的时间从数周缩短到数天。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-09-22">2026.09.22</time>
+            <div>
+              <h3>作品集不只是展示，更是合作入口</h3>
+              <p>完整呈现项目背景与结果的作品页，更容易获得品牌方的主动联系。17cc官网建议创作者补充执行方法与复盘思考。</p>
+            </div>
+          </article>
+        </div>
+        <div>
+          <article class="news-item">
+            <time datetime="2026-08-15">2026.08.15</time>
+            <div>
+              <h3>跨部门协作中的版本管理难题</h3>
+              <p>市场、产品与设计对同一份物料的理解差异，往往来自版本不统一。版本快照与只读链接能显著减少沟通成本。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-07-08">2026.07.08</time>
+            <div>
+              <h3>小团队如何搭建设计资产体系</h3>
+              <p>不必一步到位，先从高频使用的素材与模板开始分类，再逐步补全授权与来源信息。</p>
+            </div>
+          </article>
+          <article class="news-item">
+            <time datetime="2026-06-19">2026.06.19</time>
+            <div>
+              <h3>动态影像在品牌传播中的位置</h3>
+              <p>短片不再只是发布会的点缀，而是内容分发的核心形态。团队需要在前期就规划多尺寸与多平台版本。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>关于 17cc 官网的常见问答</h2>
+        <p>以下问题来自创作者与品牌团队的咨询，涵盖账号、协作、作品发布与素材授权等方面。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">17cc官网适合什么规模的团队使用？</button>
+          <div class="faq-a"><p>从三人独立工作室到跨部门品牌团队都可以使用。小团队可先从素材库与作品发布开始，逐步引入项目空间与评审流程；规模较大的团队则可按品牌线或渠道划分空间并配置角色权限。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台上的素材可以用于商业项目吗？</button>
+          <div class="faq-a"><p>17cc官网素材库中的每一项都会标注来源与授权范围，请在下载前查看对应说明。平台鼓励创作者上传原创或已获得授权的素材，并保留来源信息以便追溯。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">评审意见会保存多久？</button>
+          <div class="faq-a"><p>项目空间内的评审记录会随版本一并保留，除非空间管理员主动清理。已归档的项目仍可查看历史批注与结论清单，方便后续复盘与交接。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何在17cc官网发布作品案例？</button>
+          <div class="faq-a"><p>登录后进入个人主页，选择发布作品，补充项目背景、执行过程、成果数据与相关图片即可。建议同时填写行业与风格标签，便于品牌方在筛选时找到你的作品。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">外部客户可以参与评审吗？</button>
+          <div class="faq-a"><p>可以。项目管理员可生成限时只读评审链接，客户无需注册即可查看画面并留下批注，链接到期后自动失效，降低资产外流风险。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="cta">
+        <h2>与 17cc 官网一起，把创意做得更完整</h2>
+        <p>无论你是寻找合作机会的创作者，还是希望提升协作效率的品牌团队，都可以从整理第一个项目空间开始。17cc官网提供清晰的工具与流程，让创意过程本身也成为可积累的资产。</p>
+        <div class="hero-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="copyLinkBtn">复制官网链接</button>
+          <button class="btn btn-ghost" id="shareBtn">分享给同事</button>
+          <a class="btn btn-ghost" href="#works">回看创意作品</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>17cc官网</h3>
+        <p style="color:#aeb8d8;font-size:.9rem">数字创意协作与作品展示平台。让素材、版本、评审与案例在同一条工作流里自然生长。</p>
+      </div>
+      <div>
+        <h3>平台</h3>
+        <ul class="foot-links">
+          <li><a href="#about">平台概览</a></li>
+          <li><a href="#services">协作能力</a></li>
+          <li><a href="#works">创意作品</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容</h3>
+        <ul class="foot-links">
+          <li><a href="#news">行业观察</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#contact">联系我们</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系</h3>
+        <ul class="foot-links">
+          <li><a href="mailto:hello@17cc.com">hello@17cc.com</a></li>
+          <li>工作日 09:30 - 18:30</li>
+          <li>创意合作与项目咨询</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 17cc官网. 保留所有权利。</span>
+      <span>创意协作 · 作品展示 · 行业观察</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" id="modalClose" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">分享 17cc 官网</h3>
+    <p>你可以把以下链接发送给同事或合作伙伴，一起查看创意作品与协作能力介绍。</p>
+    <p style="word-break:break-all;background:#f0f3ff;padding:.7rem;border-radius:10px;color:var(--brand)" id="modalLink">https://www.17cc.com/</p>
+    <button class="btn btn-primary" id="modalCopy">复制链接</button>
+  </div>
+</div>
+<button class="backtop" id="backTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast');
+  var toastTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // 移动端导航折叠
+  var menuToggle=document.getElementById('menuToggle');
+  var navLinks=document.getElementById('navLinks');
+  menuToggle.addEventListener('click',function(){
+    var open=navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded',open?'true':'false');
+    menuToggle.textContent=open?'× 关闭':'☰ 菜单';
+  });
+  navLinks.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent='☰ 菜单';
+    }
+  });
+
+  // 作品筛选
+  var chips=document.querySelectorAll('.chip');
+  var cards=document.querySelectorAll('#workGrid .work-card');
+  var emptyTip=document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.setAttribute('aria-pressed','false');});
+      chip.setAttribute('aria-pressed','true');
+      var f=chip.getAttribute('data-filter');
+      var visible=0;
+      cards.forEach(function(card){
+        var ok=(f==='all'||card.getAttribute('data-cat')===f);
+        card.style.display=ok?'':'none';
+        if(ok) visible++;
+      });
+      emptyTip.style.display=visible?'none':'block';
+    });
+  });
+
+  // 搜索过滤提示
+  var search=document.getElementById('siteSearch');
+  search.addEventListener('input',function(){
+    var q=search.value.trim().toLowerCase();
+    var visible=0;
+    cards.forEach(function(card){
+      var text=card.textContent.toLowerCase();
+      var ok=!q||text.indexOf(q)>-1;
+      card.style.display=ok?'':'none';
+      if(ok) visible++;
+    });
+    emptyTip.style.display=visible?'none':'block';
+    if(q){
+      showToast(visible?('找到 '+visible+' 个相关作品'):'没有匹配的作品，试试其他关键词');
+    }
+  });
+
+  // 点赞
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var num=btn.querySelector('.like-num');
+      var liked=btn.classList.toggle('liked');
+      var n=parseInt(num.textContent,10)||0;
+      num.textContent=liked?(n+1):(n-1);
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      showToast(liked?'已点赞该作品':'已取消点赞');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click',function(){
+      var expanded=q.getAttribute('aria-expanded')==='true';
+      document.querySelectorAll('.faq-q').forEach(function(other){
+        other.setAttribute('aria-expanded','false');
+        other.nextElementSibling.classList.remove('open');
+      });
+      if(!expanded){
+        q.setAttribute('aria-expanded','true');
+        q.nextElementSibling.classList.add('open');
+      }
+    });
+  });
+
+  // 弹窗 + 复制
+  var mask=document.getElementById('modalMask');
+  function openModal(){mask.classList.add('show');}
+  function closeModal(){mask.classList.remove('show');}
+  document.getElementById('shareBtn').addEventListener('click',openModal);
+  document.getElementById('modalClose').addEventListener('click',closeModal);
+  mask.addEventListener('click',function(e){if(e.target===mask)closeModal();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+  function copyText(text,okMsg){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){showToast(okMsg);},function(){showToast('复制失败，请手动选择链接');});
+    }else{
+      var ta=document.createElement('textarea');
+      ta.value=text;document.body.appendChild(ta);ta.select();
+      try{document.execCommand('copy');showToast(okMsg);}catch(e){showToast('复制失败，请手动选择链接');}
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyLinkBtn').addEventListener('click',function(){
+    copyText('https://www.17cc.com/','链接已复制，可分享给同事');
+  });
+  document.getElementById('modalCopy').addEventListener('click',function(){
+    copyText('https://www.17cc.com/','链接已复制');
+  });
+
+  // 回到顶部
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>500);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
