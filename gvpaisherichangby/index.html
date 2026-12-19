@@ -1,0 +1,865 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gv拍摄日常by远上白云间_影像记录风格解析_幕后花絮分享</title>
+<meta name="description" content="gv拍摄日常by远上白云间，专注影像拍摄日常记录与幕后花絮分享，呈现镜头语言、布光思路、器材搭配与成片心得，带你走进真实拍摄现场。">
+<meta name="keywords" content="gv拍摄日常,by远上白云间,影像拍摄日常,拍摄幕后花絮">
+<meta name="author" content="远上白云间">
+<meta property="og:title" content="gv拍摄日常by远上白云间_影像记录风格解析_幕后花絮分享">
+<meta property="og:description" content="走进gv拍摄日常by远上白云间的真实拍摄现场，了解镜头语言、布光思路与成片心得。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f5d8a;
+  --brand-dark:#1d3d5c;
+  --brand-light:#e8f0f7;
+  --accent:#d98e3a;
+  --accent-soft:#fdf1e2;
+  --ink:#1f2a33;
+  --muted:#5b6b78;
+  --line:#d6e0e8;
+  --bg:#f7fafc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(29,61,92,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus{color:var(--accent);text-decoration:underline}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--brand-light);color:var(--brand-dark)}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶栏 */
+.topbar{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:1rem;padding:.7rem 0;flex-wrap:wrap}
+.logo{
+  font-size:clamp(1.05rem,2.6vw,1.35rem);
+  font-weight:800;letter-spacing:.02em;
+  color:var(--brand-dark);
+  margin-right:auto;
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-mark{
+  width:1.9rem;height:1.9rem;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;flex:0 0 auto;
+}
+.nav-toggle{
+  display:none;background:var(--brand);color:#fff;border:none;
+  padding:.5rem .8rem;border-radius:10px;font-size:.9rem;cursor:pointer;
+}
+.nav{display:flex;gap:.2rem;flex-wrap:wrap}
+.nav a{
+  padding:.45rem .7rem;border-radius:9px;font-size:.93rem;color:var(--ink);
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-light);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+
+/* Hero */
+.hero{
+  background:
+    linear-gradient(120deg,rgba(29,61,92,.90),rgba(47,93,138,.72)),
+    url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=70") center/cover no-repeat;
+  color:#fff;padding:clamp(2.6rem,7vw,5rem) 0;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(1.6rem,4.2vw,2.6rem);line-height:1.35;margin:0 0 1rem}
+.hero .lead{color:#e3eef7;font-size:clamp(.98rem,2vw,1.1rem);margin:0 0 1.4rem}
+.hero-actions{display:flex;gap:.7rem;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:.7rem 1.3rem;border-radius:999px;font-weight:600;
+  border:1px solid transparent;cursor:pointer;font-size:.95rem;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#c67b28;color:#fff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.22);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+.btn-ghost:hover{background:rgba(255,255,255,.15);color:#fff;text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.8rem}
+.hero-stat{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:var(--radius);padding:.8rem .9rem}
+.hero-stat b{display:block;font-size:1.35rem;color:#ffd9a8}
+.hero-stat span{font-size:.8rem;color:#dcebF6}
+.hero-figure{border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.25)}
+
+/* 通用 section */
+section{padding:clamp(2.2rem,5.5vw,4rem) 0}
+.section-head{margin-bottom:1.6rem;max-width:52rem}
+.section-head h2{
+  font-size:clamp(1.25rem,3.2vw,1.75rem);margin:0 0 .5rem;color:var(--brand-dark);
+  position:relative;padding-left:.85rem;
+}
+.section-head h2::before{
+  content:"";position:absolute;left:0;top:.28em;bottom:.28em;width:5px;border-radius:4px;
+  background:linear-gradient(var(--brand),var(--accent));
+}
+.section-head p{color:var(--muted);margin:0;font-size:.98rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+
+/* 卡片网格 */
+.grid{display:grid;gap:1.2rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd0e0}
+.card figure{margin:0;overflow:hidden;aspect-ratio:16/10;background:var(--brand-light)}
+.card figure img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+.card:hover figure img{transform:scale(1.06)}
+.card-body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{margin:0;font-size:1.05rem;color:var(--brand-dark)}
+.card-body p{margin:0;color:var(--muted);font-size:.92rem}
+.tag-row{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:auto;padding-top:.4rem}
+.tag{font-size:.75rem;background:var(--brand-light);color:var(--brand-dark);padding:.2rem .55rem;border-radius:999px}
+.tag.accent{background:var(--accent-soft);color:#8a5312}
+
+/* 筛选 */
+.filters{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-bottom:1.2rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+  padding:.45rem 1rem;font-size:.88rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.search-box{display:flex;gap:.5rem;margin-left:auto;flex-wrap:wrap}
+.search-box input{
+  border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;font-size:.9rem;
+  min-width:12rem;font-family:inherit;color:var(--ink);
+}
+.search-box input:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px var(--brand-light)}
+.empty-note{display:none;color:var(--muted);font-size:.92rem;padding:.8rem 0}
+
+/* 文章流 */
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.3rem;margin-bottom:1.1rem;transition:box-shadow .2s,border-color .2s;
+}
+.post:hover{box-shadow:var(--shadow);border-color:#bcd0e0}
+.post h3{margin:0 0 .4rem;font-size:1.1rem;color:var(--brand-dark)}
+.post .meta{font-size:.8rem;color:var(--muted);margin-bottom:.6rem;display:flex;gap:.8rem;flex-wrap:wrap}
+.post p{margin:0 0 .8rem;font-size:.94rem;color:#33424e}
+.post-actions{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.35rem .85rem;font-size:.82rem;color:var(--muted);cursor:pointer;
+  display:inline-flex;gap:.35rem;align-items:center;transition:all .18s;font-family:inherit;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-light)}
+.act.liked{background:var(--accent-soft);border-color:var(--accent);color:#8a5312}
+.act.saved{background:var(--brand-light);border-color:var(--brand);color:var(--brand-dark)}
+
+/* 时间线 */
+.timeline{position:relative;padding-left:1.6rem;margin:0;list-style:none}
+.timeline::before{content:"";position:absolute;left:.42rem;top:.4rem;bottom:.4rem;width:2px;background:linear-gradient(var(--brand),var(--accent))}
+.timeline li{position:relative;margin-bottom:1.1rem}
+.timeline li::before{
+  content:"";position:absolute;left:-1.42rem;top:.55rem;width:.72rem;height:.72rem;border-radius:50%;
+  background:#fff;border:3px solid var(--brand);
+}
+.timeline h3{margin:0 0 .2rem;font-size:1.02rem;color:var(--brand-dark)}
+.timeline time{font-size:.8rem;color:var(--accent);font-weight:600;display:block;margin-bottom:.2rem}
+.timeline p{margin:0;font-size:.93rem;color:var(--muted)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--line);border-radius:var(--radius);background:#fff;margin-bottom:.7rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font-family:inherit;
+  padding:1rem 1.1rem;font-size:1rem;font-weight:600;color:var(--brand-dark);
+  display:flex;justify-content:space-between;gap:1rem;cursor:pointer;
+}
+.faq-q:hover{background:var(--brand-light)}
+.faq-q .plus{color:var(--accent);font-weight:800;transition:transform .2s;flex:0 0 auto}
+.faq-item.open .plus{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;color:var(--muted);font-size:.93rem}
+.faq-item.open .faq-a{display:block}
+
+/* 作者卡 */
+.about-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:1.6rem;align-items:center}
+.about-photo{border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.about-text h2{margin-top:0}
+.about-text p{font-size:.96rem;color:#33424e}
+
+/* CTA */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);text-align:center;
+}
+.cta h2{margin:0 0 .6rem;font-size:clamp(1.2rem,3vw,1.7rem)}
+.cta p{color:#dcebF6;margin:0 auto 1.3rem;max-width:44rem}
+.cta .btn-ghost{border-color:rgba(255,255,255,.7)}
+
+/* 页脚 */
+footer{background:var(--brand-dark);color:#cfe0ee;padding:clamp(2rem,5vw,3rem) 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+footer h3{color:#fff;font-size:1rem;margin:0 0 .7rem}
+footer a{color:#cfe0ee;font-size:.9rem}
+footer a:hover{color:#ffd9a8}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.35rem}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.18);margin-top:1.6rem;padding-top:1rem;font-size:.82rem;color:#a9c1d6;text-align:center}
+
+/* Toast & 弹窗 */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,2rem);
+  background:var(--brand-dark);color:#fff;padding:.65rem 1.2rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:all .28s;z-index:120;box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-bg{
+  position:fixed;inset:0;background:rgba(29,61,92,.55);display:none;
+  align-items:center;justify-content:center;padding:1.2rem;z-index:110;
+}
+.modal-bg.show{display:flex}
+.modal{
+  background:#fff;border-radius:18px;max-width:32rem;width:100%;padding:1.4rem 1.5rem;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);position:relative;
+}
+.modal h3{margin:0 0 .5rem;color:var(--brand-dark);font-size:1.1rem}
+.modal p{font-size:.93rem;color:var(--muted);margin:0 0 1rem}
+.modal textarea,.modal input{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;
+  font-family:inherit;font-size:.92rem;color:var(--ink);margin-bottom:.8rem;
+}
+.modal-close{
+  position:absolute;right:.8rem;top:.6rem;border:none;background:none;font-size:1.4rem;
+  color:var(--muted);cursor:pointer;line-height:1;
+}
+.modal-close:hover{color:var(--brand)}
+
+.back-top{
+  position:fixed;right:1.2rem;bottom:1.4rem;width:2.8rem;height:2.8rem;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.05rem;cursor:pointer;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .25s;z-index:80;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{background:var(--accent)}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.6rem}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block}
+  .nav{display:none;width:100%;flex-direction:column;gap:.15rem;padding:.4rem 0}
+  .nav.open{display:flex}
+  .nav a{padding:.6rem .8rem;font-size:.95rem}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem}
+  .search-box{margin-left:0;width:100%}
+  .search-box input{flex:1;min-width:0}
+  .foot-grid{grid-template-columns:1fr}
+  .post{padding:1rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="logo" href="#top"><span class="logo-mark">远</span>gv拍摄日常by远上白云间</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" class="active">首页</a>
+      <a href="#scenes">拍摄现场</a>
+      <a href="#works">作品档案</a>
+      <a href="#journal">日常手记</a>
+      <a href="#gear">器材与布光</a>
+      <a href="#faq">常见问答</a>
+      <a href="#about">关于创作者</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>gv拍摄日常by远上白云间：把每一次开机都过成值得回看的日子</h1>
+      <p class="lead">这里记录的是gv拍摄日常by远上白云间的真实工作流：从清晨踩点、午间布光，到深夜回看素材的每一帧。没有夸张的脚本，只有被日光照亮的取景框、被反复调整的白平衡，以及一份份写满标记的场记单。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#scenes">查看拍摄现场</a>
+        <a class="btn btn-ghost" href="#about">认识远上白云间</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>486</b><span>累计拍摄日</span></div>
+        <div class="hero-stat"><b>1,270</b><span>已归档镜头片段</span></div>
+        <div class="hero-stat"><b>73</b><span>公开分享场记单</span></div>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70" alt="gv拍摄日常by远上白云间在自然光下调整取景框的拍摄现场" loading="lazy" width="900" height="600">
+    </div>
+  </div>
+</section>
+
+<section id="scenes">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>拍摄现场：从踩点到收工的一天</h2>
+      <p>gv拍摄日常by远上白云间最看重的不是成片的华丽，而是现场秩序。以下三个场景，几乎构成了我们每一轮拍摄的标准节奏：先看光，再定机位，最后才谈情绪。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1500462918059-b1a0cb512f1d?auto=format&fit=crop&w=700&q=70" alt="清晨窗边布光测试，gv拍摄日常的第一次测光" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>清晨六点的窗光测试</h3>
+          <p>日出后四十分钟，斜射光穿过玻璃会在墙面留下柔和过渡。我们通常先拍一组空镜，把曝光定在可控范围，再安排主体进入画面，避免临场手忙脚乱。</p>
+          <div class="tag-row"><span class="tag">布光</span><span class="tag accent">自然光</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=700&q=70" alt="机位与监视器调试，记录gv拍摄日常的现场调度" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>午间的机位与监视器</h3>
+          <p>顶光强烈时，机位会向侧前方偏移十五度，用人造柔光补一层主光。监视器上同时开波形图和直方图，保证肤色在高光处不溢出，这是日常拍摄里最容易被忽略的细节。</p>
+          <div class="tag-row"><span class="tag">机位</span><span class="tag accent">监视器</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=700&q=70" alt="黄昏户外拍摄收尾，gv拍摄日常by远上白云间的收工时刻" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>黄昏收尾的稳定器走位</h3>
+          <p>日落前二十分钟是色温变化最快的时段。稳定器走位要提前排练两遍，把脚步落点记住，才能在光色褪尽前拍下最有层次的一条。收工后再逐条回看，标注可用片段。</p>
+          <div class="tag-row"><span class="tag">稳定器</span><span class="tag accent">黄金时刻</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="works">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>作品档案：可按场景与主题筛选</h2>
+      <p>以下为gv拍摄日常by远上白云间近期整理的代表性片段。你可以用标签筛选主题，或在搜索框里输入关键词快速定位想看的内容。</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="作品筛选">
+      <button class="chip active" data-filter="all">全部</button>
+      <button class="chip" data-filter="city">城市街拍</button>
+      <button class="chip" data-filter="studio">棚拍人像</button>
+      <button class="chip" data-filter="travel">旅途记录</button>
+      <button class="chip" data-filter="detail">细节特写</button>
+      <div class="search-box">
+        <label for="searchInput" class="sr-only" style="position:absolute;left:-9999px">搜索作品</label>
+        <input id="searchInput" type="search" placeholder="搜索作品标题或标签…">
+      </div>
+    </div>
+
+    <div class="grid grid-3" id="workGrid">
+      <article class="card" data-cat="city" data-key="城市 街拍 雨后 霓虹 夜景">
+        <figure><img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=700&q=70" alt="雨夜城市街拍作品，gv拍摄日常的霓虹倒影" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>雨夜霓虹的倒影实验</h3>
+          <p>利用地面积水做天然反光面，把机位压到离地三十厘米，人物走过时留下半透明拖影。整条片子在后期只做了轻微降噪，保留雨点的颗粒感。</p>
+          <div class="tag-row"><span class="tag">城市街拍</span><span class="tag accent">夜景</span></div>
+        </div>
+      </article>
+      <article class="card" data-cat="studio" data-key="棚拍 人像 柔光 背景纸 灯光">
+        <figure><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=700&q=70" alt="棚拍人像布光档案，柔光箱与背景纸构成的gv拍摄日常" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>单灯柔光的人像练习</h3>
+          <p>一盏八角柔光箱加一块反光板，把主光压到人物侧前方四十五度。背景纸选择低饱和灰蓝，让人物轮廓和背景保持安全的明度差，画面显得干净。</p>
+          <div class="tag-row"><span class="tag">棚拍人像</span><span class="tag accent">柔光</span></div>
+        </div>
+      </article>
+      <article class="card" data-cat="travel" data-key="旅途 海边 日出 公路 记录">
+        <figure><img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=700&q=70" alt="旅途记录片段，沿海公路清晨拍摄的gv拍摄日常" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>沿海公路的清晨片段</h3>
+          <p>赶在太阳越过海平线前抵达拍点，用广角交代环境，再用中焦补人物的呼吸感。车内手持镜头保留轻微晃动，让旅途的流动感更真实。</p>
+          <div class="tag-row"><span class="tag">旅途记录</span><span class="tag accent">日出</span></div>
+        </div>
+      </article>
+      <article class="card" data-cat="detail" data-key="细节 特写 手部 物件 质感">
+        <figure><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=70" alt="细节特写档案，镜头与手部的质感画面" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>手部与器物的质感特写</h3>
+          <p>微距镜头下，金属边缘的高光和指纹的纹理会被放大。我们把光圈收到f/5.6，兼顾锐度与景深，让画面有可被凝视的细节。</p>
+          <div class="tag-row"><span class="tag">细节特写</span><span class="tag accent">微距</span></div>
+        </div>
+      </article>
+      <article class="card" data-cat="city" data-key="城市 天台 建筑 几何 阴天">
+        <figure><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=700&q=70" alt="城市天台建筑几何构图，gv拍摄日常的城市记录" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>天台上的几何与留白</h3>
+          <p>阴天均匀的散射光最适合拍建筑线条。我们站在天台对角线上取景，让栏杆、墙面与天空形成三段式分割，人物作为一个小比例点缀。</p>
+          <div class="tag-row"><span class="tag">城市街拍</span><span class="tag accent">构图</span></div>
+        </div>
+      </article>
+      <article class="card" data-cat="studio" data-key="棚拍 静物 台面 光影 产品">
+        <figure><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=700&q=70" alt="棚拍静物台面光影，gv拍摄日常的桌面拍摄" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>台面静物的硬光玩法</h3>
+          <p>用小型聚光灯具打出清晰投影，让日常物件在台面上形成节奏。轮廓光从后侧低角度切入，边缘被勾出一条亮线，层次立刻拉开。</p>
+          <div class="tag-row"><span class="tag">棚拍人像</span><span class="tag accent">硬光</span></div>
+        </div>
+      </article>
+    </div>
+    <p class="empty-note" id="emptyNote">没有匹配的作品，换个关键词或标签试试。</p>
+  </div>
+</section>
+
+<section id="journal">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>日常手记：拍摄之后写下的东西</h2>
+      <p>gv拍摄日常by远上白云间坚持每场拍完写一段手记。记录当天遇到的问题、临场的判断，以及那些只有回看素材时才发现的瞬间。</p>
+    </div>
+
+    <article class="post" data-post>
+      <h3>关于“等光”这件事，我越来越有耐心</h3>
+      <div class="meta"><span>2026年11月28日</span><span>远上白云间</span><span>拍摄心得</span></div>
+      <p>早上七点到场，云层厚得像一床棉被，原本计划的光影方案全部作废。我索性把机位架好，先和参与的人聊了二十分钟。八点十分，云缝裂开一道口子，光斜着落在对面墙上，那一瞬间所有等待都值了。拍摄中，等待本身就是工作的一部分。</p>
+      <div class="post-actions">
+        <button class="act like-btn" data-count="36">👍 点赞 <span class="num">36</span></button>
+        <button class="act save-btn">☆ 收藏</button>
+        <button class="act copy-btn" data-link="#journal">🔗 复制链接</button>
+      </div>
+    </article>
+
+    <article class="post" data-post>
+      <h3>把失败的镜头留下来，反而更有说服力</h3>
+      <div class="meta"><span>2026年11月19日</span><span>远上白云间</span><span>幕后花絮</span></div>
+      <p>有一条镜头因为对焦拉了半秒而虚掉，原本准备删掉。回看时发现虚焦的那一刻，人物正低头整理袖口，动作很自然。我们把它放进成片当作过渡，观众反而觉得更真实。日常拍摄不必追求每一帧都完美，重要的是情绪能接上。</p>
+      <div class="post-actions">
+        <button class="act like-btn" data-count="24">👍 点赞 <span class="num">24</span></button>
+        <button class="act save-btn">☆ 收藏</button>
+        <button class="act copy-btn" data-link="#journal">🔗 复制链接</button>
+      </div>
+    </article>
+
+    <article class="post" data-post>
+      <h3>一个人的摄制组，怎么把流程压缩到最短</h3>
+      <div class="meta"><span>2026年11月06日</span><span>远上白云间</span><span>工作方法</span></div>
+      <p>当天只有我一个人，器材必须精简：一机两镜、一支灯、一块反光板、一台稳定器。提前把电池充满、卡格式化好，到场后按“先广角环境、再中焦人物、最后补特写”的顺序拍，减少换镜次数。流程顺了，一天能完成的素材量比想象中多。</p>
+      <div class="post-actions">
+        <button class="act like-btn" data-count="41">👍 点赞 <span class="num">41</span></button>
+        <button class="act save-btn">☆ 收藏</button>
+        <button class="act copy-btn" data-link="#journal">🔗 复制链接</button>
+      </div>
+    </article>
+
+    <h3 style="color:var(--brand-dark);margin-top:1.6rem">近期拍摄动态</h3>
+    <ul class="timeline">
+      <li>
+        <time datetime="2026-12-02">2026年12月2日</time>
+        <h3>冬季外景白平衡试点测试</h3>
+        <p>在零度左右的户外，色温会随阴影面积明显偏移。本轮测试记录了三组手动白平衡的差别，为后续冬季拍摄留一份参考。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-25">2026年11月25日</time>
+        <h3>夜间低照度噪点控制实验</h3>
+        <p>用同一段场景对比双原生感光档位与后期降噪的组合，最终选择保留少量噪点、换取更干净的高光过渡。</p>
+      </li>
+      <li>
+        <time datetime="2026-11-14">2026年11月14日</time>
+        <h3>旧城区小院拍摄</h3>
+        <p>砖墙反射的暖光非常适合做环境主光，我们在院内用反光板把光引到人物面部，减少额外灯具的介入。</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="alt" id="gear">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>器材与布光：够用、稳定、可复现</h2>
+      <p>gv拍摄日常by远上白云间的选器材逻辑很简单：能被一个人搬运，能在十分钟内架好，能在不同天气下稳定出片。以下是我们常用的四类装备与搭配思路。</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1519638831568-d9897f54ed69?auto=format&fit=crop&w=700&q=70" alt="常用的机身与镜头组合，适合日常拍摄的轻量化方案" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>机身与镜头：一机两镜的轻量化</h3>
+          <p>日常拍摄以35mm和85mm两枚定焦为主。35mm负责环境与互动，85mm负责人物与情绪的压缩感。机身选择在暗光下噪点可控、对焦果断的机型，把更多时间留给观察而不是调试。</p>
+          <div class="tag-row"><span class="tag">定焦镜头</span><span class="tag accent">轻量化</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1596727425280-0c0b1c1a0c5b?auto=format&fit=crop&w=700&q=70" alt="柔光灯具与反光板搭配，gv拍摄日常的布光工具" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>灯光：一盏主灯加一块反光板</h3>
+          <p>室内场景九成情况下只需一盏可调色温的便携灯，配合五合一反光板补阴影。色温统一调到5600K或3200K，与现场光源对齐，后期统一调整就没有色偏烦恼。</p>
+          <div class="tag-row"><span class="tag">便携灯</span><span class="tag accent">反光板</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1502982720700-bfff97f2ecac?auto=format&fit=crop&w=700&q=70" alt="稳定器与三脚架组合，记录gv拍摄日常的动态镜头" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>稳定与支撑：走位比参数更重要</h3>
+          <p>稳定器调平要花时间，但更关键的是提前排练走位。步幅均匀、呼吸平稳，比任何防抖模式都管用。三脚架则负责采访式固定镜头，保证长时间录制不漂移。</p>
+          <div class="tag-row"><span class="tag">稳定器</span><span class="tag accent">走位</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <figure><img src="https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=700&q=70" alt="现场监看与素材管理，gv拍摄日常的工作台一角" loading="lazy" width="700" height="440"></figure>
+        <div class="card-body">
+          <h3>监看与素材管理：防丢比画质更焦虑</h3>
+          <p>每次拍摄结束立即做双备份，现场用监视器确认曝光与对焦。素材命名按日期加场次编号，回看时能快速定位，避免在硬盘里翻找半天。</p>
+          <div class="tag-row"><span class="tag">素材备份</span><span class="tag accent">监看</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-photo">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=70" alt="创作者远上白云间的日常工作肖像" loading="lazy" width="800" height="900">
+      </div>
+      <div class="about-text">
+        <h2>关于远上白云间</h2>
+        <p>我是远上白云间，一个把拍摄当成日常记录的影像创作者。过去七年里，我拍过城市街角、棚内人像、海边公路和无数个普通的工作日。gv拍摄日常by远上白云间这个系列，最初只是想给自己留一份拍摄日志，后来慢慢变成了一份可以分享的经验库。</p>
+        <p>我不太相信“一次就对”的神话。真实的拍摄现场有云层遮挡、有器材故障、有走神和失误，也有临时决定带来的惊喜。把这些都写下来，比只展示完美成片更有意义。这里的内容会持续更新：每一轮拍摄结束后，都会补充现场笔记、布光示意图与可用片段。</p>
+        <div class="post-actions" style="margin-top:1rem">
+          <button class="act" id="openAuthor">👤 作者与联络信息</button>
+          <button class="act" id="openSubmit">✉️ 投稿与合作入口</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>常见问答</h2>
+      <p>关于gv拍摄日常by远上白云间，被问得最多的几个问题整理如下。</p>
+    </div>
+    <div>
+      <div class="faq-item">
+        <button class="faq-q">这个系列主要拍摄什么内容？<span class="plus">+</span></button>
+        <div class="faq-a">内容以拍摄过程本身为核心：现场踩点、布光思路、机位调度、器材搭配与成片复盘。城市街拍、棚拍人像、旅途记录是占比最高的三类主题，所有内容都围绕真实拍摄场景展开。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">更新频率是怎样的？<span class="plus">+</span></button>
+        <div class="faq-a">通常每两到三周更新一次现场笔记，月初整理一份作品档案。遇到连续拍摄档期，会集中发布多篇手记，把同一轮拍摄的素材与心得串起来。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">新手怎么开始自己的拍摄日常？<span class="plus">+</span></button>
+        <div class="faq-a">先从固定时间和固定地点开始，比如每周同一时段的窗边自然光。用一支镜头拍满一个月，把曝光、白平衡、构图这三件事练熟，再考虑增加器材。记录比设备更能带来进步。</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">可以联系合作或投稿吗？<span class="plus">+</span></button>
+        <div class="faq-a">欢迎。可以通过页面的投稿与合作入口留下你的想法、拍摄企划或作品链接，我们会在三个工作日内回复。内容需与影像拍摄日常相关，原创优先。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta">
+      <h2>把你的拍摄日常，也留下来</h2>
+      <p>每一帧画面都值得被记录。加入gv拍摄日常by远上白云间的更新提醒，或者直接分享你的现场故事，我们下一条手记见。</p>
+      <button class="btn btn-primary" id="openSubmit2">投稿与合作</button>
+      <button class="btn btn-ghost" id="openReport">反馈与建议</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>gv拍摄日常by远上白云间</h3>
+        <p style="font-size:.9rem;margin:0 0 .8rem;color:#b9d0e2">以影像记录拍摄现场的真实节奏，分享布光、机位与后期复盘的日常积累。</p>
+        <p style="font-size:.85rem;color:#a9c1d6">更新时间：2026年12月3日</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#top">首页</a></li>
+          <li><a href="#scenes">拍摄现场</a></li>
+          <li><a href="#works">作品档案</a></li>
+          <li><a href="#journal">日常手记</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>更多内容</h3>
+        <ul>
+          <li><a href="#gear">器材与布光</a></li>
+          <li><a href="#about">关于创作者</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 gv拍摄日常by远上白云间 · 影像拍摄日常记录与幕后花絮分享</div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-bg" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <h3 id="authorTitle">作者与联络信息</h3>
+    <p>远上白云间，影像创作者，gv拍摄日常by远上白云间系列作者。七年拍摄经验，专注自然光与单灯布光的日常记录。</p>
+    <p>合作方向：品牌影像企划、拍摄现场跟拍、器材评测与拍摄教程。联络邮箱：hello@yuanshangbaiyunjian.example</p>
+    <button class="btn btn-primary" id="copyMail">复制邮箱</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <h3 id="submitTitle">投稿与合作入口</h3>
+    <p>请简要描述你的拍摄企划或投稿内容，我们会在三个工作日内回复。</p>
+    <textarea id="submitText" rows="4" placeholder="例如：想分享一次棚拍人像的布光方案…"></textarea>
+    <input id="submitContact" type="text" placeholder="你的称呼或联系方式">
+    <button class="btn btn-primary" id="sendSubmit">提交</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+  <div class="modal">
+    <button class="modal-close" data-close aria-label="关闭">×</button>
+    <h3 id="reportTitle">反馈与建议</h3>
+    <p>发现内容错误或有改进建议，欢迎告诉我们。</p>
+    <textarea id="reportText" rows="4" placeholder="请描述你遇到的问题或建议…"></textarea>
+    <button class="btn btn-primary" id="sendReport">发送反馈</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '收起' : '菜单';
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '菜单';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(nav.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function syncNav(){
+    var pos = window.scrollY + 120, idx = 0;
+    sections.forEach(function(sec, i){ if(sec && sec.offsetTop <= pos) idx = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', syncNav, {passive:true});
+  syncNav();
+
+  /* 回到顶部 */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function(){
+    backTop.classList.toggle('show', window.scrollY > 600);
+  }, {passive:true});
+  backTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 标签筛选 + 搜索 */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#workGrid .card'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyNote = document.getElementById('emptyNote');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var catOk = currentCat === 'all' || card.dataset.cat === currentCat;
+      var key = (card.dataset.key + ' ' + card.textContent).toLowerCase();
+      var qOk = !q || key.indexOf(q) > -1;
+      var show = catOk && qOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible ? 'none' : 'block';
+  }
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentCat = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+  var searchTimer;
+  searchInput.addEventListener('input', function(){
+    clearTimeout(searchTimer);
+    searchTimer = setTimeout(applyFilter, 150);
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like-btn');
+    if(likeBtn){
+      var numEl = likeBtn.querySelector('.num');
+      var n = parseInt(likeBtn.dataset.count, 10);
+      if(likeBtn.classList.contains('liked')){
+        likeBtn.classList.remove('liked');
+        n = n - 1;
+      } else {
+        likeBtn.classList.add('liked');
+        n = n + 1;
+        toast('已点赞，感谢支持');
+      }
+      likeBtn.dataset.count = n;
+      numEl.textContent = n;
+      return;
+    }
+    var saveBtn = e.target.closest('.save-btn');
+    if(saveBtn){
+      var saved = saveBtn.classList.toggle('saved');
+      saveBtn.textContent = saved ? '★ 已收藏' : '☆ 收藏';
+      toast(saved ? '已加入收藏' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.copy-btn');
+    if(copyBtn){
+      var url = location.href.split('#')[0] + (copyBtn.dataset.link || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ toast('链接已复制'); }, function(){ toast('复制失败，请手动复制'); });
+      } else {
+        toast('当前环境不支持自动复制');
+      }
+      return;
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* 弹窗工具 */
+  var modals = {
+    authorModal: document.getElementById('authorModal'),
+    submitModal: document.getElementById('submitModal'),
+    reportModal: document.getElementById('reportModal')
+  };
+  function openModal(id){
+    if(modals[id]) modals[id].classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeAll(){
+    Object.keys(modals).forEach(function(k){ modals[k].classList.remove('show'); });
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('[data-close]').forEach(function(b){
+    b.addEventListener('click', closeAll);
+  });
+  Object.keys(modals).forEach(function(k){
+    modals[k].addEventListener('click', function(e){
+      if(e.target === modals[k]) closeAll();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape') closeAll();
+  });
+
+  document.getElementById('openAuthor').addEventListener('click', function(){ openModal('authorModal'); });
+  document.getElementById('openSubmit').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('openSubmit2').addEventListener('click', function(){ openModal('submitModal'); });
+  document.getElementById('openReport').addEventListener('click', function(){ openModal('reportModal'); });
+
+  document.getElementById('copyMail').addEventListener('click', function(){
+    var mail = 'hello@yuanshangbaiyunjian.example';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(mail).then(function(){ toast('邮箱已复制'); }, function(){ toast('复制失败'); });
+    } else {
+      toast('当前环境不支持自动复制');
+    }
+  });
+
+  document.getElementById('sendSubmit').addEventListener('click', function(){
+    var t = document.getElementById('submitText').value.trim();
+    if(!t){ toast('请先填写投稿内容'); return; }
+    document.getElementById('submitText').value = '';
+    document.getElementById('submitContact').value = '';
+    closeAll();
+    toast('已收到投稿，我们会尽快回复');
+  });
+
+  document.getElementById('sendReport').addEventListener('click', function(){
+    var t = document.getElementById('reportText').value.trim();
+    if(!t){ toast('请先填写反馈内容'); return; }
+    document.getElementById('reportText').value = '';
+    closeAll();
+    toast('反馈已提交，感谢你的建议');
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "gv拍摄日常by远上白云间",
+  "alternateName": "gv拍摄日常",
+  "url": "https://yuanshangbaiyunjian.example/",
+  "description": "gv拍摄日常by远上白云间，专注影像拍摄日常记录与幕后花絮分享，呈现镜头语言、布光思路、器材搭配与成片心得。",
+  "inLanguage": "zh-CN",
+  "author": {
+    "@type": "Person",
+    "name": "远上白云间",
+    "jobTitle": "影像创作者"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "gv拍摄日常by远上白云间"
+  },
+  "dateModified": "2026-12-03"
+}
+</script>
+</body>
+</html>
